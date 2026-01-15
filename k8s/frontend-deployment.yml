@@ -16,18 +16,19 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: meghvyas3132/test-fe-be-repo-frontend:latest
+          image: test-fe-be-repo-frontend:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 3000
           env:
             - name: REACT_APP_API_URL
-              value: "http://backend-service:5001"
+              value: "http://localhost:5001"
           resources:
             requests:
-              memory: "128Mi"
+              memory: "256Mi"
               cpu: "100m"
             limits:
-              memory: "512Mi"
+              memory: "1Gi"
               cpu: "500m"
           livenessProbe:
             httpGet:

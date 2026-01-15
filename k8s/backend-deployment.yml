@@ -16,7 +16,8 @@ spec:
     spec:
       containers:
         - name: backend
-          image: meghvyas3132/test-fe-be-repo-backend:latest
+          image: test-fe-be-repo-backend:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 5001
           env:
@@ -53,4 +54,4 @@ spec:
     - protocol: TCP
       port: 5001
       targetPort: 5001
-  type: ClusterIP
+  type: LoadBalancer
